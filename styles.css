@@ -17,6 +17,7 @@ nav a[aria-current="page"] { color: #111; border-bottom: 2px solid #111; margin-
 nav a:hover { color: #111; text-decoration: underline; }
 main { padding-top: 30px; }
 h1 { margin: 0 0 20px; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+h2 { margin: 32px 0 12px; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
 p { margin: 0 0 18px; }
 a { color: #174d82; text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid #174d82; outline-offset: 5px; }
