@@ -13,11 +13,19 @@
   <title>CROWS — Multilingual Speech Research</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/header.css">
   <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="global-header">
+      <p class="global-name">Yash Vyas</p>
+      <nav class="global-nav" aria-label="Main navigation">
+        <a href="/">About me</a>
+        <a href="/research/" aria-current="location">Research</a>
+      </nav>
+    </header>
+<div class="site-header">
   <div class="header-inner">
     <a class="brand" href="#blog" aria-label="CROWS home">CROWS</a>
     <nav class="tabs" role="tablist" aria-label="Research resources">
@@ -28,7 +36,7 @@
       <a href="#bibtex" id="tab-bibtex" class="tab" role="tab" aria-selected="false" aria-controls="panel-bibtex" tabindex="-1">BibTeX</a>
     </nav>
   </div>
-</header>
+</div>
 <main id="main" tabindex="-1">
 <section id="panel-blog" class="panel wrap" role="tabpanel" aria-labelledby="tab-blog" tabindex="0">
   <article class="story">

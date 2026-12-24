@@ -16,8 +16,8 @@ button, input { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid #174d9a; outline-offset: 4px; }
 [hidden] { display: none !important; }
-.wrap, .header-inner { width: min(100% - 40px, 850px); margin-inline: auto; }
-.site-header { border-bottom: 1px solid #ddd; }
+.wrap, .header-inner { width: min(100% - 48px, 760px); margin-inline: auto; }
+.site-header { border-bottom: 0; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; padding-block: 1rem; }
 .brand, .footer-brand { color: inherit; font-weight: 700; text-decoration: none; }
 .tabs { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; font-size: .9rem; }
@@ -90,7 +90,6 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
 .skip-link:focus { display: block; width: fit-content; margin: .5rem auto; }
 @media (max-width: 600px) {
   :root { font-size: 16px; }
-  .wrap, .header-inner { width: calc(100% - 32px); }
   .header-inner { display: block; padding-block: .85rem; }
   .brand { display: inline-block; margin-bottom: .6rem; }
   .tabs { gap: .4rem 1.15rem; }
@@ -106,9 +105,12 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
   .language-code { display: none; }
   #panel-dataset table { min-width: 430px; }
 }
+@media (max-width: 520px) {
+  .wrap, .header-inner { width: calc(100% - 40px); }
+}
 @media print {
   :root { font-size: 11pt; }
-  .site-header, .site-footer, .contents, .copy-button, .skip-link { display: none; }
+  .global-header, .site-header, .site-footer, .contents, .copy-button, .skip-link { display: none; }
   .wrap { width: 100%; }
   .panel { padding: 0; }
   a { color: inherit; }
