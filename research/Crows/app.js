@@ -2,7 +2,7 @@
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const panels = [...document.querySelectorAll('[role="tabpanel"]')];
 const names = tabs.map(tab => tab.hash.slice(1));
-const storySections = ['incentives', 'curation', 'human-audit', 'next'];
+const storySections = [...document.querySelectorAll('.story-section[id]')].map(section => section.id);
 function showRoute({scroll = false} = {}) {
   const hash = location.hash.slice(1);
   const name = names.includes(hash) ? hash : 'blog';
