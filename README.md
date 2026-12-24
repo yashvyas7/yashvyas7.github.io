@@ -2,15 +2,17 @@
 
 **Live website:** https://yashvyas7.github.io/
 
-A minimal, white personal website with a dedicated CROWS research blog. The default homepage is **About me**; **Research** is a separate page. The site uses plain HTML and CSS, with no dependencies or build step.
+A minimal, white personal website with a dedicated CROWS research blog. The default homepage is **About me**; **Research** is a separate page at `/research/`. The site uses plain HTML and CSS, with no dependencies or build step.
 
 ## Edit the site
 
 | File | Contents |
 | --- | --- |
 | `index.html` | About me, headshot, and LinkedIn link |
-| `research.html` | Research interests and links to research projects |
-| `research/Crows/` | CROWS blog, resource tabs, citations, and downloadable source PDFs |
+| `research/index.html` | Research interests and full paper titles linking to project blogs |
+| `research.html` | Compatibility copy of the Research page |
+| `research/crows/index.html` | CROWS blog at the lowercase public URL |
+| `research/Crows/` | Shared blog assets and the original uppercase URL |
 | `styles.css` | Shared typography, layout, and mobile styles |
 | `headshot.jpeg` | Headshot, copied unchanged from the supplied photo |
 | `favicon.svg` | Browser tab icon |
@@ -28,7 +30,7 @@ Then visit http://127.0.0.1:8765 and refresh after edits. Stop the server with C
 To publish from an authenticated local Git checkout:
 
 ```sh
-git add index.html research.html styles.css headshot.jpeg favicon.svg README.md research/Crows
+git add index.html research.html styles.css headshot.jpeg favicon.svg README.md research
 git commit -m "Update my website"
 git push origin main
 ```
@@ -37,4 +39,4 @@ Alternatively, use GitHub's **Add file → Upload files**. GitHub Pages is confi
 
 ## CROWS blog
 
-Published at https://yashvyas7.github.io/research/Crows/. The capital `C` in `Crows` is intentional. The directory is self-contained static HTML, CSS, JavaScript, and assets; all resources use relative paths. Edit the article and citations in `research/Crows/index.html`, styles in `research/Crows/styles.css`, and tab and copy behavior in `research/Crows/app.js`. Keep the downloadable `assets/crows.bib` aligned with the displayed citations.
+Published at https://yashvyas7.github.io/research/crows/ and listed by full paper title at https://yashvyas7.github.io/research/. The original `/research/Crows/` URL remains available. The lowercase page shares CSS, JavaScript, images, PDFs, and citations from the original `research/Crows/` directory. Keep both HTML versions aligned when editing the article, and keep `research/Crows/assets/crows.bib` aligned with displayed citations. The Research page is `research/index.html`; `research.html` remains a compatibility copy.
