@@ -13,11 +13,14 @@ A minimal, white personal website with a dedicated CROWS research blog. The defa
 | `research.html` | Compatibility copy of the Research page |
 | `research/crows/index.html` | CROWS blog at the lowercase public URL |
 | `research/Crows/` | Shared blog assets and the original uppercase URL |
-| `styles.css` | Shared typography, layout, and mobile styles |
+| `styles.css` | Personal-page typography, layout, and mobile styles |
+| `header.css` | Shared header and About me / Research navigation on every page |
 | `headshot.jpeg` | Headshot, copied unchanged from the supplied photo |
 | `favicon.svg` | Browser tab icon |
 
-Edit either HTML file in GitHub using the pencil button, then commit to `main`. GitHub Pages automatically publishes changes. Keep both navigation menus in sync when changing their labels or destinations.
+Edit the relevant HTML file in GitHub using the pencil button, then commit to `main`. GitHub Pages automatically publishes changes.
+
+Every HTML page must include `/header.css` and the same `global-header` with the name **Yash Vyas**, **About me** linking to `/`, and **Research** linking to `/research/`. Keep these links above project-specific tabs and outside tab panels so they remain available from every view. Use `aria-current="page"` on the current top-level page and `aria-current="location"` on Research within project pages. Preserve this header when adding new pages, and keep compatibility copies aligned.
 
 To preview locally, open `index.html` in a browser or run:
 
