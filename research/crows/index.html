@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="The CROWS poster explained: 821,361 recordings across 16 languages, the full curation funnel, contributor-level screening, and a blinded human audit.">
+  <meta name="description" content="We introduce CROWS: 821,361 recordings across 16 languages, with contributor-aware curation and a blinded human audit.">
   <meta property="og:title" content="CROWS — Multilingual speech and curation">
-  <meta property="og:description" content="A complete guide to the CROWS poster: collection incentives, every curation stage, the blinded human audit, and coverage across 16 languages.">
+  <meta property="og:description" content="We explain how incentives shape multilingual speech collection, how our curation pipeline works, and what we learn from a blinded human audit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yashvyas7.github.io/research/crows/">
   <link rel="canonical" href="https://yashvyas7.github.io/research/crows/">
@@ -44,72 +44,72 @@
       <h1>CROWS: a multilingual speech corpus</h1>
       <p class="subtitle">A curation framework for adversarially incentivized crowdsourcing</p>
       <p class="byline">Yash Vyas · Poseidon AI, Palo Alto, USA · December 2026</p>
-      <p>CROWS stands for <strong>CRowdsourced Open World Speech</strong>. It is both a collection of multilingual speech and a study of how paying for accepted recordings changes the data that gets collected. This article walks through the <a href="../Crows/assets/crows-poster.pdf" target="_blank" rel="noopener">CROWS A0 poster</a>, including its curation funnel, human audit, and language coverage.</p>
-      <p>The central question is simple: <strong>when a recording earns a reward by passing automated checks, how do we measure whether it actually meets the task?</strong></p>
+      <p>We introduce <strong>CROWS (CRowdsourced Open World Speech)</strong>, a multilingual speech corpus and a framework for studying how rewards shape the data we collect. We connect each recording to its assigned script, its contributor’s enrollment voice sample, and the evidence used to decide whether to retain it.</p>
+      <p>Our central question is simple: <strong>when a recording earns a reward by passing automated checks, how do we measure whether it actually meets the task?</strong> We examine this question through our collection process, a sequence of curation checks, and a blinded human audit.</p>
     </header>
     <nav class="contents" aria-label="Article sections">
       <strong>Contents</strong>
       <ol>
         <li><a href="#corpus">What is in CROWS?</a></li>
         <li><a href="#incentives">The challenges of open-world speech collection</a></li>
-        <li><a href="#research-gap">The research gap and the CROWS approach</a></li>
-        <li><a href="#contributions">The three contributions</a></li>
-        <li><a href="#curation">Reading the curation funnel</a></li>
-        <li><a href="#human-audit">The blinded human audit</a></li>
+        <li><a href="#research-gap">The research gap and our approach</a></li>
+        <li><a href="#contributions">Our three contributions</a></li>
+        <li><a href="#curation">Our curation pipeline</a></li>
+        <li><a href="#human-audit">Our blinded human audit</a></li>
         <li><a href="#language-coverage">Language coverage after curation</a></li>
-        <li><a href="#next">Using the release</a></li>
+        <li><a href="#next">Using our release</a></li>
       </ol>
     </nav>
 
     <section id="corpus" class="story-section">
       <h2>What is in CROWS?</h2>
-      <p>The poster reports <strong>821,361 accepted recordings, approximately 8,206 hours of speech, 16 languages, and roughly 46,000 distinct contributor profiles</strong>. These are the recordings retained after curation, drawn from approximately 5.47 million submissions.</p>
-      <p>An <em>utterance</em> is one submitted recording of a scripted prompt. A <em>contributor profile</em> connects a contributor’s submissions to an enrollment voice sample, also called an <em>anchor audio</em>. The recording count therefore does not represent that many different speakers: one profile can contribute many utterances. The profile count describes collection identities, rather than an independent census of unique people.</p>
-      <p>“Open world” refers to the varied contributors and recording conditions encountered during collection. The task itself is scripted prompt reading. The corpus captures variation in voices, accents, devices, and environments; it should not be treated as a collection of spontaneous conversations.</p>
+      <p>We retain <strong>821,361 recordings, approximately 8,206 hours of speech, 16 languages, and roughly 46,000 distinct contributor profiles</strong> from an initial pool of approximately 5.47 million submissions. These figures describe our accepted corpus after every curation check.</p>
+      <p>We use <em>utterance</em> to mean one submitted recording of a scripted prompt. A <em>contributor profile</em> connects a contributor’s submissions to an enrollment voice sample, which we call an <em>anchor audio</em>. One profile can contribute many utterances, so our recording count is not a speaker count. We report profiles as collection identities, rather than as an independently verified count of unique people.</p>
+      <p>By “open world,” we mean the varied contributors and recording conditions we encounter during collection. We collect scripted prompt readings across voices, accents, devices, and environments. Our corpus therefore captures substantial recording variation, while remaining distinct from spontaneous conversation.</p>
     </section>
 
     <section id="incentives" class="story-section">
       <h2>The challenges of open-world speech collection</h2>
-      <p>The poster identifies four connected problems.</p>
+      <p>We organize the collection problem around four connected challenges.</p>
       <ol class="explanation-list">
-        <li><strong>Capture the long tail of speech.</strong> Speech varies across languages, content, accents, microphones, recording environments, and file formats. A few common combinations are easy to collect in large numbers; many others occur rarely. Capturing this heavy-tailed distribution requires reaching beyond a small, controlled pool of speakers.</li>
-        <li><strong>Recruit without screening everyone in advance.</strong> When a project cannot afford to vet contributors before collection, crowdsourcing can bring in a broader population. That makes checks on the incoming recordings and their associated profiles especially important.</li>
-        <li><strong>Reward both participation and fidelity.</strong> Incentives should encourage contributors to submit more recordings while reading clearly and accurately. The paper models a base reward for submission and a larger bonus when a recording passes the acceptance filter. Passing that filter is the observable event that earns the bonus; faithfully completing the task is what the collector actually wants.</li>
-        <li><strong>Account for the gap between passing and being correct.</strong> A poor recording can still earn a reward if the checks accept it. This makes the collection <em>adversarially incentivized</em>: contributors may find ways to increase rewarded submissions that do not improve the desired speech data.</li>
+        <li><strong>Capturing the long tail of speech.</strong> We want coverage across languages, content, accents, microphones, recording environments, and file formats. A few combinations are common, while many others occur rarely. Reaching this heavy-tailed distribution requires us to look beyond a small, controlled pool of speakers.</li>
+        <li><strong>Recruiting without screening everyone in advance.</strong> We use crowdsourcing to reach a broader population when resources for pre-screening are limited. This makes checks on incoming recordings and their associated profiles central to our collection process.</li>
+        <li><strong>Rewarding both participation and fidelity.</strong> We want incentives to encourage more submissions and clear, accurate readings. Our model combines a base reward for submission with a larger bonus when a recording passes the acceptance filter. The filter’s decision determines the bonus, while faithful completion of the task is the outcome we seek.</li>
+        <li><strong>Accounting for the gap between passing and being correct.</strong> We describe this setting as <em>adversarially incentivized</em> because a poor recording can still earn a reward if the checks accept it. Contributors may increase rewarded submissions in ways that do not improve the speech data we want.</li>
       </ol>
-      <p>The poster separates the resulting failures into two groups. <strong>Language and content failures</strong> include unclear speech, a reading in the wrong language, or skipped parts of the assigned text. <strong>Voice and authenticity failures</strong> include having someone else read for the enrolled contributor or submitting machine-generated speech. A plausible-sounding clip can still fail one of these requirements.</p>
-      <p>This framing describes an incentive problem, not a claim that every rejected contributor acted deliberately. Missing enrollment audio, poor recording conditions, and errors in the checking system can also cause rejection.</p>
+      <p>We distinguish two groups of failures. <strong>Language and content failures</strong> include unclear speech, the wrong language, and skipped parts of the assigned text. <strong>Voice and authenticity failures</strong> include another person reading for the enrolled contributor or machine-generated speech submitted as a human recording. We cannot establish all of these requirements from a plausible-sounding voice alone.</p>
+      <p>We treat this as an incentive problem without assuming that every rejection reflects deliberate behavior. Missing enrollment audio, poor recording conditions, and errors in our checking system can also lead to exclusions.</p>
     </section>
 
     <section id="research-gap" class="story-section">
-      <h2>The research gap and the CROWS approach</h2>
-      <p>The research gap is the missing history behind an accepted corpus. As the poster explains, public corpora rarely pair their recordings with rejection logs from incentivized collection. Accepted audio alone cannot tell us which checks removed other recordings, how much data each check removed, or whether failures kept recurring within the same contributor profile.</p>
-      <p>CROWS addresses this by linking every utterance to its <strong>assigned script and enrollment voice sample</strong>, then logging what each filter removes. This connects three kinds of evidence: what the contributor was asked to say, whether the voice is consistent with enrollment, and what the screening system measured.</p>
-      <p>The framework also looks across repeated submissions from a profile. An isolated clip may appear acceptable even when the profile repeatedly triggers risk flags. Blinded human ratings test whether using that history improves screening. The released recordings carry prompt identifiers and quality scores, while exclusions are described through aggregate counts and reasons. This makes the selection process inspectable without implying that all rejected audio is released.</p>
+      <h2>The research gap and our approach</h2>
+      <p>We focus on the missing history behind an accepted corpus. Public corpora rarely pair recordings with rejection logs from incentivized collection. Accepted audio alone cannot tell us which checks removed other recordings, how much data each check removed, or whether failures recurred within the same contributor profile.</p>
+      <p>We address this gap by linking every utterance to its <strong>assigned script and enrollment voice sample</strong>, then logging what each filter removes. This connects what we asked the contributor to say, whether the voice is consistent with enrollment, and what our screening system measured.</p>
+      <p>We also examine repeated submissions from each profile. An isolated clip may appear acceptable even when other submissions from that profile repeatedly trigger risk flags. We use blinded human ratings to test whether this history improves screening. We release prompt identifiers and quality scores with accepted recordings and report aggregate counts and reasons for exclusions, making the selection process inspectable without releasing every rejected recording.</p>
     </section>
 
     <section id="contributions" class="story-section">
-      <h2>The three contributions</h2>
+      <h2>Our three contributions</h2>
       <ul class="explanation-list">
-        <li><strong>An incentive model and measured losses.</strong> CROWS models the acceptance bonus and follows approximately 5.47 million submissions through the pipeline. Before transcript scoring, language checks flag about 684,000 of the 2.53 million eligible utterances, a 27% loss at that stage.</li>
-        <li><strong>Evidence for contributor-level checks.</strong> Using patterns across a contributor’s submissions raises agreement with human reviewers from 88.8% to 94.5% on the fixed audit panel. The comparison tests the added value of history on the same recordings.</li>
-        <li><strong>A corpus others can audit.</strong> The poster reports 821,361 released utterances with prompt IDs and quality scores, alongside aggregate exclusion counts and reasons. Researchers can study both the surviving speech and how the curation process shaped it.</li>
+        <li><strong>An incentive model and measured losses.</strong> We model the acceptance bonus and trace approximately 5.47 million submissions through our pipeline. Before transcript scoring, our language checks flag about 684,000 of the 2.53 million eligible utterances, a 27% loss at that stage.</li>
+        <li><strong>Evidence for contributor-level checks.</strong> We raise agreement with human reviewers from 88.8% to 94.5% on a fixed audit panel by incorporating patterns across each contributor’s submissions. We compare both rules on the same recordings to measure the added value of history.</li>
+        <li><strong>A corpus others can audit.</strong> We release 821,361 utterances with prompt IDs and quality scores, alongside aggregate exclusion counts and reasons. These resources support investigation of both the retained speech and the process that shaped it.</li>
       </ul>
     </section>
 
     <section id="curation" class="story-section">
-      <h2>Reading the curation funnel</h2>
-      <p><strong>About 15% of submitted utterances pass every check.</strong> The funnel below is extracted directly from the poster. Each stage is cumulative: a recording reaches a row only after passing all the preceding checks.</p>
-      <figure>
-        <a class="figure-link" href="../Crows/assets/poster-curation-funnel.png" target="_blank" rel="noopener" aria-label="Open the poster’s curation funnel at full resolution">
-          <img src="../Crows/assets/poster-curation-funnel.png" alt="Curation funnel from 5.47 million submitted utterances to 821 thousand released utterances. Stages cover enrollment audio, voice matching, duration, language, synthetic risk, prompt alignment, and four profile rules. All counts appear in the table below." width="2065" height="1502" loading="lazy" decoding="async">
+      <h2>Our curation pipeline</h2>
+      <p>We retain <strong>about 15% of submitted utterances</strong> after applying every check. Our funnel shows cumulative retention: a recording reaches a stage only after passing all preceding checks.</p>
+      <figure class="research-figure" aria-labelledby="curation-caption">
+        <a class="figure-link" href="../Crows/assets/curation-funnel.png" target="_blank" rel="noopener" aria-label="Open the curation funnel at full resolution">
+          <img src="../Crows/assets/curation-funnel.png" alt="Curation funnel from 5.47 million submitted utterances to 821 thousand released utterances, through enrollment, voice matching, utterance checks, and contributor-level rules. The following table provides every count and removal rate." width="2065" height="1502" loading="lazy" decoding="async">
         </a>
-        <figcaption>The poster’s curation funnel (Fig. 1). Open the image for full resolution. The colored groups distinguish profile setup, voice matching, utterance evidence, contributor rules, and release.</figcaption>
+        <figcaption id="curation-caption"><strong>Our curation funnel.</strong> We group checks into profile setup, voice matching, utterance evidence, and contributor rules. Counts inside the funnel show retained utterances; red labels show removals at each step. <a href="../Crows/assets/curation-funnel.png" target="_blank" rel="noopener">View the full-size figure</a>.</figcaption>
       </figure>
-      <p>There are <strong>two different denominators</strong>. Percentages inside the funnel use all 5.47 million submissions: 1.85 million retained is 33.9% of the original pool. Red percentages use only the recordings entering that particular step: removing 684,000 from approximately 2.53 million is a 27% loss at the language gate. These percentages cannot be added together.</p>
+      <p>We use <strong>two different denominators</strong>. Percentages inside the funnel refer to all 5.47 million submissions: retaining 1.85 million corresponds to 33.9% of the original pool. Red percentages refer to recordings entering a particular step: removing 684,000 from approximately 2.53 million is a 27% loss at the language gate. We interpret these percentages separately rather than adding them.</p>
       <div class="table-wrap" role="region" aria-label="Curation counts" tabindex="0">
-        <table class="funnel-table">
-          <caption>Cumulative retention and removals, as rounded in the poster</caption>
+<table class="funnel-table">
+          <caption>Cumulative retention and removals (rounded)</caption>
           <thead><tr><th scope="col">Stage</th><th scope="col">Retained</th><th scope="col">Share of all submissions</th><th scope="col">Removed at this step</th></tr></thead>
           <tbody>
             <tr><th scope="row">Submitted utterances</th><td>5.47M</td><td>100.0%</td><td>—</td></tr>
@@ -126,52 +126,52 @@
           </tbody>
         </table>
       </div>
-      <p class="source-note">M = million; K = thousand. Removals are counts of utterances, including at profile-level stages. Counts and percentages are rounded independently; displayed differences may not reconcile exactly. The final poster total is 821,361 recordings.</p>
+      <p class="source-note">We round counts and percentages independently, so displayed differences may not reconcile exactly. M = million; K = thousand. All removals count utterances, including at profile-level stages. Our final corpus contains 821,361 recordings.</p>
       <h3>Profile setup and voice matching</h3>
-      <p><strong>Valid anchor audio</strong> means the profile has a usable enrollment recording against which later utterances can be checked. This first gate leaves 3.69 million utterances. A missing or unusable anchor is a collection problem, not evidence by itself of deception.</p>
-      <p><strong>Utterance–anchor matching</strong> checks whether the submitted voice is consistent with the enrollment sample. It leaves 2.54 million utterances. A mismatch can indicate a different reader or altered voice, but recording conditions and an imperfect similarity threshold can also affect the result.</p>
+      <p>We first require a <strong>valid anchor audio</strong>: a usable enrollment recording against which we can check later utterances. This leaves 3.69 million utterances. We treat a missing or unusable anchor as a collection problem, not evidence of deception by itself.</p>
+      <p>We then perform <strong>utterance–anchor matching</strong> to check whether the submitted voice is consistent with the enrollment sample, leaving 2.54 million utterances. A mismatch can indicate a different reader or an altered voice, but recording conditions and an imperfect similarity threshold can also affect our result.</p>
       <h3>Evidence within each utterance</h3>
-      <p><strong>Duration</strong> restricts recordings to 10–180 seconds, leaving 2.53 million. This establishes the length range used for further analysis. <strong>Language verification</strong> then checks whether the detected language matches the requested one, leaving 1.85 million. Its 684,000 flagged recordings are the source of the poster’s 27% language-filter loss, measured before transcript alignment.</p>
-      <p><strong>Synthetic-risk screening</strong> removes clips flagged by the automated detector, leaving 1.61 million. A negative screen means the detector did not flag a clip at its chosen operating point; it does not prove that the voice is human. <strong>Prompt–utterance matching</strong> then checks how well the spoken content matches the assigned text, leaving 919,000 recordings. The paper explains that this combines transcript error measures with semantic similarity, so merely speaking in the right language is insufficient.</p>
+      <p>We restrict <strong>duration</strong> to 10–180 seconds, leaving 2.53 million recordings within the range used for further analysis. We then perform <strong>language verification</strong>, checking whether the detected language matches the requested one. This leaves 1.85 million utterances. The 684,000 flags at this gate account for our 27% language-filter loss before transcript alignment.</p>
+      <p>We apply <strong>synthetic-risk screening</strong> next, retaining 1.61 million clips that the detector does not flag at its chosen operating point. We do not interpret a negative screen as proof of human origin. We then check <strong>prompt–utterance alignment</strong> using transcript error measures and semantic similarity, leaving 919,000 recordings. This tests whether the spoken content matches the assigned text, beyond merely using the right language.</p>
       <h3>Evidence across a contributor’s submissions</h3>
-      <p>The remaining gates apply information about the profile, rather than only the individual recording:</p>
+      <p>We apply four further checks using information about the contributor profile:</p>
       <ul class="explanation-list">
-        <li><strong>Repeated synthetic-risk flags:</strong> the profile-level screen leaves 908,000 utterances. The paper’s rule flags a profile when more than 30% of its scored utterances are synthetic-risk positives. This can exclude a clip that passed its own screen because of repeated concerns elsewhere in its profile.</li>
-        <li><strong>Task breadth:</strong> retaining profiles with submissions in fewer than seven of the 16 languages leaves 889,000 utterances. This is a screening heuristic for unusually broad activity, not proof that a multilingual contributor is inauthentic.</li>
-        <li><strong>Client-tampering evidence:</strong> checking for signs of manipulation of the collection client leaves 853,000 utterances. This uses evidence from how submissions were made, in addition to what the audio contains.</li>
-        <li><strong>Acoustic neighbors of high-risk profiles:</strong> excluding profiles whose voice representations are unusually close to profiles already in the high-risk pool leaves approximately 821,000 utterances. “Neighbor” refers to acoustic similarity, not geographic proximity or social connections.</li>
+        <li><strong>Repeated synthetic-risk flags.</strong> We flag a profile when more than 30% of its scored utterances are synthetic-risk positives. This screen leaves 908,000 utterances. We may therefore exclude a clip that passed its own screen when repeated concerns arise elsewhere in the profile.</li>
+        <li><strong>Task breadth.</strong> We retain profiles with submissions in fewer than seven of the 16 languages, leaving 889,000 utterances. We use unusually broad activity as a screening heuristic, not as proof that a multilingual contributor is inauthentic.</li>
+        <li><strong>Client-tampering evidence.</strong> We check for signs of manipulation of the collection client, leaving 853,000 utterances. This adds evidence about how submissions were made to the evidence in the audio itself.</li>
+        <li><strong>Acoustic neighbors of high-risk profiles.</strong> We exclude profiles whose voice representations are unusually close to profiles already in the high-risk pool, leaving approximately 821,000 utterances. We use “neighbor” to describe acoustic similarity, rather than geographic proximity or social connections.</li>
       </ul>
-      <p>These four profile gates remove about 98,000 additional utterances after prompt matching. The public-release block at the bottom reports the result of the full pipeline; it is not an extra filtering step.</p>
-      <p><strong>15% retention is not an estimate of fraud.</strong> The funnel combines enrollment requirements, voice consistency, duration, language, content, and risk screens. Its losses describe this sequence of checks at these operating points, including detector errors, rather than verified misconduct or the prevalence of synthetic speech.</p>
+      <p>We remove about 98,000 additional utterances through these four profile gates after prompt matching. The public-release block reports the result of our full pipeline; it does not represent another filter.</p>
+      <p>We do not interpret <strong>15% retention as an estimate of fraud</strong>. Our funnel combines enrollment requirements, voice consistency, duration, language, content, and risk screens. The losses describe our sequence of checks at specific operating points, including detector errors, rather than verified misconduct or the prevalence of synthetic speech.</p>
     </section>
 
     <section id="human-audit" class="story-section">
-      <h2>The blinded human audit</h2>
-      <p>The audit asks whether contributor history helps the system agree with human judgment. <strong>Three fluent reviewers independently assessed each recording</strong>, without seeing system scores or release decisions. The panel contains <strong>7,530 utterances from 740 profiles across all 16 languages</strong>.</p>
-      <figure>
+      <h2>Our blinded human audit</h2>
+      <p>We test whether contributor history helps our system agree with human judgment. <strong>Three fluent reviewers independently assessed each recording</strong>, without seeing system scores or release decisions. Our panel contains <strong>7,530 utterances from 740 profiles across all 16 languages</strong>.</p>
+      <figure class="table-figure" aria-labelledby="audit-caption">
         <div class="table-wrap" role="region" aria-label="Human audit results" tabindex="0">
-          <table>
+<table class="audit-table">
             <caption>Agreement with human reviewers</caption>
-            <thead><tr><th scope="col">Screening rule</th><th scope="col">Agreement</th><th scope="col">Cohen’s κ</th></tr></thead>
+            <thead><tr><th scope="col">Screening rule</th><th scope="col">Agreement</th><th scope="col"><span class="keep-together">Cohen’s κ</span></th></tr></thead>
             <tbody>
               <tr><th scope="row">Recording alone</th><td>88.8%</td><td>0.3</td></tr>
               <tr><th scope="row">Recording + contributor history</th><td>94.5%</td><td>0.5</td></tr>
             </tbody>
           </table>
         </div>
-        <figcaption>The poster’s blinded audit table (Table III), reproduced as readable text. Both rules were evaluated on the same recordings.</figcaption>
+        <figcaption id="audit-caption"><strong>Agreement with human reviewers.</strong> We evaluate both rules on the same 7,530 recordings. Adding contributor history increases agreement by 5.7 percentage points.</figcaption>
       </figure>
-      <p>The difference is <strong>5.7 percentage points</strong>: 94.5 minus 88.8. Raw agreement is the fraction of system decisions that match the human reference. Cohen’s κ also accounts for agreement expected by chance from the label distributions; it rises from 0.3 to 0.5. It is a different statistic, not another percentage accuracy.</p>
-      <p>The panel includes recordings from flagged profiles and controls matched by submission volume. Matching volume helps make the comparison between profiles with similar amounts of activity. Keeping the recordings fixed across the two screening rules isolates the value of the added contributor-level evidence.</p>
-      <p><strong>The gain applies to this diagnostic sample.</strong> The panel deliberately includes flagged profiles, so 94.5% should not be presented as the accuracy of screening across the entire corpus. Nor does the audit estimate how much of the full collection is synthetic. The supported result is that contributor history improves agreement with reviewers on this panel.</p>
+      <p>We observe a <strong>5.7 percentage-point improvement</strong>: 94.5 minus 88.8. Raw agreement is the fraction of our decisions that match the human reference. We also report Cohen’s κ, which accounts for agreement expected by chance from the label distributions; it rises from 0.3 to 0.5. We treat κ as a separate statistic, not another percentage accuracy.</p>
+      <p>We include recordings from flagged profiles and controls matched by submission volume. Matching volume helps us compare profiles with similar amounts of activity. By keeping the recordings fixed across the two rules, we isolate the value of contributor-level evidence.</p>
+      <p>We limit this finding to <strong>our diagnostic sample</strong>. Because we deliberately include flagged profiles, we do not present 94.5% as corpus-wide screening accuracy or use the audit to estimate synthetic-speech prevalence. Our supported result is improved agreement with reviewers on this panel when we incorporate contributor history.</p>
     </section>
 
     <section id="language-coverage" class="story-section">
       <h2>Language coverage after curation</h2>
-      <p>All 16 languages remain in the accepted corpus, but their sizes differ substantially. The table below reproduces the poster’s accepted-recording counts and speech hours.</p>
-      <figure>
+      <p>We retain speech in all 16 languages, with substantial differences in the number of accepted recordings and hours. We report the full distribution below.</p>
+      <figure class="table-figure" aria-labelledby="coverage-caption">
         <div class="table-wrap" role="region" aria-label="Accepted recordings and hours in all 16 languages" tabindex="0">
-          <table>
+<table class="coverage-table">
             <caption>Coverage after curation</caption>
             <thead><tr><th scope="col">Language</th><th scope="col">Recordings</th><th scope="col">Hours</th></tr></thead>
             <tbody>
@@ -195,37 +195,37 @@
             <tfoot><tr><th scope="row">Total</th><td>821,361</td><td>8,206.3</td></tr></tfoot>
           </table>
         </div>
-        <figcaption>The poster’s language-coverage table, based on the paper’s Table IV. The poster rounds the overall duration to 8,206 hours; the displayed language values sum to 8,206.3 hours.</figcaption>
+        <figcaption id="coverage-caption"><strong>Our accepted corpus by language.</strong> We round the overall duration to 8,206 hours in the corpus summary. The displayed language values sum to 8,206.3 hours.</figcaption>
       </figure>
-      <p><strong>English and Indonesian account for about 52% of accepted utterances.</strong> A single score pooled across recordings will therefore be strongly influenced by these two languages. At the other end, Japanese and Marathi together contribute only <strong>17.8 hours</strong>. Small subsets provide much less evidence for broad claims about a language.</p>
-      <p>The poster also draws on Table I to compare language-detector flags. Among utterances that had passed the voice and duration checks, the detector flagged <strong>61.5% of Marathi submissions and 3.8% of Hindi submissions</strong>. These rates use the recordings entering the language check, not the accepted counts in the coverage table.</p>
-      <p>Detector errors can affect both rates. They are measured flag rates, not confirmed rates of wrong-language speech or a judgment about speakers of either language. Final coverage reflects who participated and what survived every curation gate. It does not represent the prevalence of languages in the wider population.</p>
+      <p>We find that <strong>English and Indonesian account for about 52% of accepted utterances</strong>. A score pooled across all recordings will therefore be strongly influenced by these two languages. At the other end, we retain only <strong>17.8 hours</strong> across Japanese and Marathi combined, giving us much less evidence for broad claims about those languages.</p>
+      <p>We also compare language-detector flags among utterances that have passed our voice and duration checks. Our detector flags <strong>61.5% of Marathi submissions and 3.8% of Hindi submissions</strong>. We calculate these rates over recordings entering the language check, rather than over the accepted counts in the table.</p>
+      <p>We report these as measured flag rates because detector errors can affect both values. We do not treat them as confirmed rates of wrong-language speech or as judgments about speakers of either language. Our final coverage reflects both participation and survival through every curation gate; it does not estimate language prevalence in the wider population.</p>
     </section>
 
     <section id="next" class="story-section">
-      <h2>Using the release</h2>
-      <p>The poster proposes two complementary ways to evaluate generalization:</p>
+      <h2>Using our release</h2>
+      <p>We recommend two complementary ways to evaluate generalization:</p>
       <ul class="explanation-list">
-        <li><strong>Test on unseen scripts.</strong> Hold out an English source prompt together with all of its translations. Keeping that whole prompt family out of training prevents a translated version of the same script from leaking into evaluation. Prompt identifiers support this grouping.</li>
-        <li><strong>Test on new voices.</strong> Hold out contributor profiles, keeping all recordings belonging to a held-out profile out of training. This tests performance beyond the profiles seen during training. If an experiment needs both new scripts and new voices, enforce both constraints.</li>
+        <li><strong>Testing on unseen scripts.</strong> We recommend holding out an English source prompt together with all of its translations. Keeping the entire prompt family out of training prevents us from training on translations of an evaluation script. Our prompt identifiers support this grouping.</li>
+        <li><strong>Testing on new voices.</strong> We recommend holding out contributor profiles and keeping all their recordings out of training. This evaluates performance beyond profiles seen during training. When we need to test both new scripts and new voices, we enforce both constraints.</li>
       </ul>
-      <p>Quality scores allow researchers to inspect selection decisions and specify the subset used in an experiment. Report language coverage and filtering choices alongside results, because the final corpus is uneven and reflects the collection pipeline.</p>
-      <p>The poster states that contributors gave <strong>informed consent</strong> and that the speech is released under <strong>CC BY-NC 4.0</strong>. The recordings, quality scores, and dataset documentation are available through <a href="https://huggingface.co/datasets/psdn-ai/CROWS-multilingual" target="_blank" rel="noopener">CROWS on Hugging Face</a>, the destination of the poster’s dataset QR code.</p>
-      <p>CROWS treats the path into the dataset as part of the evidence: what was requested, which checks a recording passed, and what its contributor’s history adds. The accepted speech and the measured exclusions together explain what this corpus can support.</p>
+      <p>We provide quality scores so that researchers can inspect selection decisions and define the subset used in an experiment. We recommend reporting language coverage and filtering choices alongside results, since our corpus is uneven and reflects the collection pipeline.</p>
+      <p>We collected recordings with contributors’ <strong>informed consent</strong> and release the speech under <strong>CC BY-NC 4.0</strong>. We provide recordings, quality scores, and dataset documentation through <a href="https://huggingface.co/datasets/psdn-ai/CROWS-multilingual" target="_blank" rel="noopener">CROWS on Hugging Face</a>.</p>
+      <p>We treat the path into the dataset as part of the evidence: what we requested, which checks a recording passed, and what its contributor’s history adds. By documenting accepted speech alongside measured exclusions, we make it easier to assess what our corpus can support.</p>
     </section>
 
     <footer class="article-sources">
-      <h2>Sources and contact</h2>
-      <p>This article follows <a href="../Crows/assets/crows-poster.pdf" target="_blank" rel="noopener">CROWS-A0-poster-v2.pdf</a>. The curation image is extracted from that poster; the audit and coverage tables reproduce its values. Definitions of the reward model and individual screening rules are expanded from the <a href="../Crows/assets/crows-paper.pdf" target="_blank" rel="noopener">accompanying paper</a>, especially Sections III–V. Counts remain tied to the poster rather than a changing dataset release.</p>
-      <p>Yash Vyas · Poseidon AI, Palo Alto, USA<br><a href="mailto:yash@psdn.ai">yash@psdn.ai</a> · <a href="https://www.linkedin.com/in/yash-vyas-36404a2b/" target="_blank" rel="noopener">LinkedIn</a> (the poster’s contact QR code)</p>
-      <p><a href="#paper">Paper and presentation</a> · <a href="#dataset">Dataset details</a> · <a href="#github">GitHub</a> · <a href="#bibtex">Cite CROWS</a></p>
+      <h2>Our paper and resources</h2>
+      <p>We describe our reward model, screening rules, and human annotation protocol in <a href="../Crows/assets/crows-paper.pdf" target="_blank" rel="noopener">our research paper</a>, particularly Sections III–V. We report the corpus and curation counts from that study here; release-specific details are available in the dataset documentation.</p>
+      <p class="contact-details">Yash Vyas · Poseidon AI, Palo Alto, USA<br><a href="mailto:yash@psdn.ai">yash@psdn.ai</a> · <a href="https://www.linkedin.com/in/yash-vyas-36404a2b/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p class="resource-links"><a href="#paper">Paper and presentation</a> · <a href="#dataset">Dataset details</a> · <a href="#github">GitHub</a> · <a href="#bibtex">Cite CROWS</a></p>
     </footer>
   </article>
 </section>
 <section id="panel-paper" class="panel resource-panel wrap" role="tabpanel" aria-labelledby="tab-paper" tabindex="0" hidden>
-  <div class="resource-heading"><p class="eyebrow">The research</p><h1>Go deeper into CROWS.</h1><p>The paper, poster, and presentation behind the story.</p></div>
-  <div class="paper-feature"><a class="paper-preview" href="../Crows/assets/crows-paper.pdf" target="_blank" rel="noopener"><img src="../Crows/assets/paper-cover.webp" alt="First page of the CROWS research paper" width="1237" height="1600"></a><div><span class="tag">arXiv · eess.AS · 2026</span><h2>CROWS: A Multilingual Speech Corpus and a Curation Framework for Adversarially Incentivized Crowdsourcing</h2><p class="paper-author">Yash Vyas <span>Poseidon AI, Palo Alto, USA</span></p><p>A 16-language speech corpus paired with an account of how rewards, automated screening, and contributor-level evidence shape the resulting data. A blinded human audit evaluates the contribution of profile-level rules.</p><div class="resource-actions"><a class="button primary" href="https://arxiv.org/pdf/2612.36307" target="_blank" rel="noopener">Read on arXiv</a><a class="button secondary" href="../Crows/assets/crows-paper.pdf" download>Download paper</a></div></div></div>
-  <div class="materials"><a class="material" href="../Crows/assets/crows-poster.pdf" target="_blank" rel="noopener"><div class="material-image poster-thumb"><img src="../Crows/assets/poster.webp" alt="CROWS research poster" loading="lazy" width="1274" height="1800"></div><div><span class="eyebrow">Research poster · PDF</span><h3>The work at a glance</h3><p>Contributions, curation funnel, human audit, and language coverage.</p></div></a><a class="material" href="../Crows/assets/crows-presentation.pdf" target="_blank" rel="noopener"><div class="material-image"><img src="../Crows/assets/presentation-cover.webp" alt="CROWS presentation title slide" loading="lazy" width="1400" height="788"></div><div><span class="eyebrow">Presentation · PDF</span><h3>A guided introduction</h3><p>The research narrative, methods, results, and questions from the poster pitch.</p></div></a></div>
+  <div class="resource-heading"><p class="eyebrow">The research</p><h1>Go deeper into CROWS.</h1><p>Our research paper and presentation.</p></div>
+  <div class="paper-feature"><a class="paper-preview" href="../Crows/assets/crows-paper.pdf" target="_blank" rel="noopener"><img src="../Crows/assets/paper-cover.webp" alt="First page of the CROWS research paper" width="1237" height="1600"></a><div><span class="tag">arXiv · eess.AS · 2026</span><h2>CROWS: A Multilingual Speech Corpus and a Curation Framework for Adversarially Incentivized Crowdsourcing</h2><p class="paper-author">Yash Vyas <span>Poseidon AI, Palo Alto, USA</span></p><p>We pair a 16-language speech corpus with an analysis of how rewards, automated screening, and contributor-level evidence shape the resulting data. We evaluate profile-level rules through a blinded human audit.</p><div class="resource-actions"><a class="button primary" href="https://arxiv.org/pdf/2612.36307" target="_blank" rel="noopener">Read on arXiv</a><a class="button secondary" href="../Crows/assets/crows-paper.pdf" download>Download paper</a></div></div></div>
+  <div class="materials"><a class="material" href="../Crows/assets/crows-presentation.pdf" target="_blank" rel="noopener"><div class="material-image"><img src="../Crows/assets/presentation-cover.webp" alt="CROWS presentation title slide" loading="lazy" width="1400" height="788"></div><div><span class="eyebrow">Presentation · PDF</span><h3>A guided introduction</h3><p>We introduce our research question, methods, and results.</p></div></a></div>
 </section>
 <section id="panel-dataset" class="panel resource-panel wrap" role="tabpanel" aria-labelledby="tab-dataset" tabindex="0" hidden>
   <div class="resource-heading"><p class="eyebrow">The corpus</p><h1>16 languages.<br>Evidence with every recording.</h1><p>Explore the multilingual release and plan an evaluation that fits your research.</p><a class="button primary" href="https://hf.co/datasets/psdn-ai/CROWS-multilingual" target="_blank" rel="noopener">Open on Hugging Face</a></div>
