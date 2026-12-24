@@ -20,6 +20,9 @@ a:focus-visible { outline: 2px solid #174d82; outline-offset: 5px; }
 .headshot { float: right; width: 155px; height: auto; margin: 0 0 24px 32px; }
 .skip-link { position: absolute; top: -100px; left: 24px; padding: 8px 12px; background: #fff; }
 .skip-link:focus { top: 12px; }
+.research-abstract summary { width: fit-content; color: #174d82; cursor: pointer; }
+.research-abstract summary:focus-visible { outline: 2px solid #174d82; outline-offset: 5px; }
+.research-abstract p { margin-top: 12px; }
 
 @media (max-width: 520px) {
   .page { width: calc(100% - 40px); margin-block: 0 36px; }
