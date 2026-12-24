@@ -1,7 +1,7 @@
 'use strict';
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-const panels = [...document.querySelectorAll('[role="tabpanel"]')];
-const names = tabs.map(tab => tab.hash.slice(1));
+const tabs = [...document.querySelectorAll('.tabs a[href^="#"]')];
+const panels = [...document.querySelectorAll('.panel')];
+const names = panels.map(panel => panel.id.replace('panel-', ''));
 const storySections = [...document.querySelectorAll('.story-section[id]')].map(section => section.id);
 function showRoute({scroll = false} = {}) {
   const hash = location.hash.slice(1);
@@ -10,8 +10,8 @@ function showRoute({scroll = false} = {}) {
   for (const tab of tabs) {
     const selected = tab.hash === `#${name}`;
     tab.classList.toggle('active', selected);
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
+    if (selected) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
   }
   panels.forEach(panel => { panel.hidden = panel.id !== `panel-${name}`; });
   document.title = name === 'blog' ? 'CROWS — Multilingual Speech Research' : `${name === 'bibtex' ? 'BibTeX' : name === 'github' ? 'GitHub' : name[0].toUpperCase() + name.slice(1)} | CROWS`;
@@ -21,18 +21,6 @@ function showRoute({scroll = false} = {}) {
 window.addEventListener('hashchange', () => showRoute({scroll: true}));
 for (const tab of tabs) {
   tab.addEventListener('click', () => { if (location.hash === tab.hash) window.scrollTo({top: 0, behavior: 'instant'}); });
-  tab.addEventListener('keydown', event => {
-    const i = tabs.indexOf(tab);
-    let next;
-    if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = tabs.length - 1;
-    if (next === undefined) return;
-    event.preventDefault();
-    tabs[next].focus();
-    location.hash = tabs[next].hash;
-  });
 }
 showRoute();
 for (const button of document.querySelectorAll('[data-copy]')) {
