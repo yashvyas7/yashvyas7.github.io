@@ -1,4 +1,5 @@
 'use strict';
+const paperTitle = document.title;
 const tabs = [...document.querySelectorAll('.tabs a[href^="#"]')];
 const panels = [...document.querySelectorAll('.panel')];
 const names = panels.map(panel => panel.id.replace('panel-', ''));
@@ -14,7 +15,7 @@ function showRoute({scroll = false} = {}) {
     else tab.removeAttribute('aria-current');
   }
   panels.forEach(panel => { panel.hidden = panel.id !== `panel-${name}`; });
-  document.title = name === 'blog' ? 'CROWS — Multilingual Speech Research' : `${name === 'bibtex' ? 'BibTeX' : name === 'github' ? 'GitHub' : name[0].toUpperCase() + name.slice(1)} | CROWS`;
+  document.title = name === 'blog' ? paperTitle : `${name === 'bibtex' ? 'BibTeX' : name === 'github' ? 'GitHub' : name[0].toUpperCase() + name.slice(1)} | ${paperTitle}`;
   if (storySections.includes(hash)) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({behavior: 'instant', block: 'start'}));
   else if (scroll || changed) window.scrollTo({top: 0, behavior: 'instant'});
 }
