@@ -70,8 +70,8 @@ figcaption { margin-top: .9rem; }
 .audit-table { min-width: 340px; }
 .audit-table th:first-child { width: 50%; }
 .audit-table thead th:not(:first-child) { white-space: nowrap; }
-.coverage-table { min-width: 730px; }
-.coverage-table th:first-child { width: 22%; }
+.coverage-table { min-width: 730px; table-layout: fixed; }
+.coverage-table thead th { vertical-align: bottom; }
 .story .alignment-rule { padding: .8rem 1rem; border-left: 3px solid #174d9a; background: #f7f9fc; text-align: left; hyphens: none; font-variant-numeric: tabular-nums; }
 .table-wrap { width: 100%; overflow-x: auto; margin-block: 1.2rem; }
 figure .table-wrap { margin-bottom: 0; }
