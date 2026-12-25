@@ -122,14 +122,14 @@
 
     <section id="human-audit" class="story-section">
       <h2 class="numbered-heading"><span class="section-number">5.</span> <span>The blinded human audit</span></h2>
-      <p><strong>For each of the 7,530 recordings from 740 profiles across all 16 languages, 3 independent reviewers assessed the audio</strong> without seeing detector scores, profile status, or release decisions. The reviewers’ majority labels, with adjudication where needed, provide the human reference.</p>
+      <p><strong>For each of the 7,530 recordings from 740 profiles across all 16 languages, 3 independent reviewers assessed the audio</strong> independent of the verdict given by the gates implemented in the curation pipeline. The reviewers’ majority labels, with adjudication for uncertain cases, provide the human reference.</p>
       <figure class="table-figure" aria-labelledby="audit-caption">
         <div class="table-wrap" role="region" aria-label="Human audit results" tabindex="0">
           <table class="audit-table">
             <caption>Agreement with human reviewers</caption>
             <thead><tr><th scope="col">Screening rule</th><th scope="col">Agreement</th><th scope="col"><span class="keep-together">Cohen’s κ</span></th></tr></thead>
             <tbody>
-              <tr><th scope="row">Recording alone</th><td>88.8%</td><td>0.3</td></tr>
+              <tr><th scope="row">Recording only</th><td>88.8%</td><td>0.3</td></tr>
               <tr><th scope="row">Recording + contributor history</th><td>94.5%</td><td>0.5</td></tr>
             </tbody>
           </table>
