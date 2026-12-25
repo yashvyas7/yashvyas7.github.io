@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://yashvyas7.github.io/research/crows/">
   <title>CROWS: A Multilingual Speech Corpus and a Curation Framework for Adversarially Incentivized Crowdsourcing</title>
   <link rel="icon" href="../Crows/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../Crows/styles.css?v=43da5d0101">
+  <link rel="stylesheet" href="../Crows/styles.css?v=f9cdd615a8">
   <link rel="stylesheet" href="/header.css">
   <script src="../Crows/app.js?v=7300d1ed36" defer></script>
 </head>
@@ -60,34 +60,34 @@
     </nav>
 
     <section id="corpus" class="story-section">
-      <h2>1. What is in CROWS?</h2>
+      <h2 class="numbered-heading"><span class="section-number">1.</span> <span>What is in CROWS?</span></h2>
       <p>From approximately 5.47 million submissions, our pipeline retains <strong>821,361 recordings, approximately 8,206 hours of speech, 16 languages, and roughly 46,000 distinct contributor profiles</strong>.</p>
       <p>An <a class="term-reference" id="ref-utterance" href="#fn-utterance" role="doc-noteref" aria-label="utterance, definition 1"><em>utterance</em><sup aria-hidden="true">1</sup></a> is one recording that a contributor submits for a scripted prompt. A <a class="term-reference" id="ref-contributor-profile" href="#fn-contributor-profile" role="doc-noteref" aria-label="contributor profile, definition 2"><em>contributor profile</em><sup aria-hidden="true">2</sup></a> links submissions to an enrollment voice sample, which we call <a class="term-reference" id="ref-anchor-audio" href="#fn-anchor-audio" role="doc-noteref" aria-label="anchor audio, definition 3"><em>anchor audio</em><sup aria-hidden="true">3</sup></a>. Profiles track collection identities; we do not independently verify that each profile represents a unique person.</p>
       <p>“Open world” describes the varied voices, accents, devices, and recording environments that contributors bring to collection. The task itself remains scripted reading; the corpus does not establish coverage of spontaneous conversation.</p>
     </section>
 
     <section id="incentives" class="story-section">
-      <h2>2. How rewards shape collection</h2>
-      <p>Crowdsourcing can reach contributors and recording conditions that a small, pre-screened pool would miss. The challenge is to reward both participation and faithful completion. In CROWS, our reward model pairs a base submission reward with a larger bonus for passing an automated acceptance filter.</p>
-      <p>That distinction matters: the filter determines the bonus, while an accurate human reading is the desired outcome. A contributor can increase rewarded output without improving task fidelity if weak recordings pass the checks. This is the sense in which collection is <a class="term-reference" id="ref-adversarially-incentivized" href="#fn-adversarially-incentivized" role="doc-noteref" aria-label="adversarially incentivized, definition 4"><em>adversarially incentivized</em><sup aria-hidden="true">4</sup></a>.</p>
-      <p>Failures can involve <strong>language or content</strong>—unclear speech, the wrong language, or skipped text—or <strong>voice and authenticity</strong>, such as a different person reading under the enrolled profile or a contributor submitting machine-generated speech. Rejection alone does not establish deliberate behavior: missing enrollment audio, recording conditions, and detector errors also cause exclusions.</p>
+      <h2 class="numbered-heading"><span class="section-number">2.</span> <span>How rewards shape collection</span></h2>
+      <p>The acceptance filter determines the bonus, while the task calls for an accurate human reading. A contributor can increase rewarded output without improving task fidelity if weak recordings pass the checks. This is the sense in which collection is <a class="term-reference" id="ref-adversarially-incentivized" href="#fn-adversarially-incentivized" role="doc-noteref" aria-label="adversarially incentivized, definition 4"><em>adversarially incentivized</em><sup aria-hidden="true">4</sup></a>.</p>
+      <p>Failures can involve <strong>language or content</strong>—unclear speech, the wrong language, or skipped text—or <strong>voice and authenticity</strong>, such as a different person reading under the enrolled profile or a contributor submitting machine-generated speech. Under the CROWS framework, a rejection of audio alone does not establish deliberate behavior: missing enrollment audio, recording conditions, and detector errors also cause exclusions.</p>
     </section>
 
     <section id="research-gap" class="story-section">
-      <h2>3. Where CROWS fits?</h2>
-      <p>We position CROWS around the collection history that accepted audio alone cannot reveal: what the task requested, which checks removed submissions, and whether failures recurred within a contributor profile.</p>
+      <h2 class="numbered-heading"><span class="section-number">3.</span> <span>Where CROWS fits?</span></h2>
+      <p>We focus CROWS on collection history that accepted audio alone cannot show. This history records what the task requested, what caused the removal of a given submission, and whether failures recurred within a contributor profile.</p>
+      <p>This focus complements the goals of other speech resources:</p>
       <ul class="explanation-list">
         <li><strong>Common Voice</strong> provides a volunteer-based model of speech collection. CROWS instead studies behavior when passing a live acceptance filter earns a financial bonus.</li>
         <li><strong>FLEURS</strong> supports comparable multilingual evaluation. CROWS adds evidence about reward-driven collection across varied devices, contributors, and repeated sessions.</li>
         <li><strong>ASVspoof</strong> uses deliberately constructed spoofing examples to evaluate detection. CROWS examines synthetic-risk signals that arise during paid human-speech collection, where detector flags require validation.</li>
       </ul>
-      <p>These resources serve complementary purposes. Our contribution connects logged acquisition and exclusion evidence, a test of contributor-level screening, and an accepted corpus with prompt identifiers and quality scores. Aggregate rejection counts describe the selection process without requiring public release of every rejected recording.</p>
+      <p>Our contribution combines logged collection and rejection evidence, a test of contributor-level screening, and an accepted corpus with prompt identifiers and quality scores. To explain how the pipeline selected this corpus, we report aggregate rejection counts without requiring public release of every rejected recording.</p>
       <p class="source-note">Source: paper, Sections II–III.</p>
     </section>
 
     <section id="curation" class="story-section">
-      <h2>4. The curation pipeline</h2>
-      <p>A recording reaches each gate only after passing the preceding checks. The funnel distinguishes <strong>cumulative retention</strong> (the share of all submissions remaining) from <strong>per-gate removal</strong> (the share of recordings entering that gate that it excludes).</p>
+      <h2 class="numbered-heading"><span class="section-number">4.</span> <span>The curation pipeline</span></h2>
+      <p>A recording reaches each gate only after passing the preceding checks. <strong>Cumulative retention</strong> shows the percentage of all submissions that remain. <strong>Per-gate removal</strong> shows the percentage of incoming recordings that each gate removes.</p>
       <figure class="research-figure" aria-labelledby="curation-caption">
         <a class="figure-link" href="../Crows/assets/curation-funnel.png" target="_blank" rel="noopener" aria-label="Open the curation funnel at full resolution">
           <img src="../Crows/assets/curation-funnel.png" alt="Curation funnel: 5.47 million submissions pass through enrollment, voice matching, duration, language, synthetic-risk and prompt-alignment checks, followed by contributor-level rules. About 15% reach the public release." width="2065" height="1502" loading="lazy" decoding="async">
@@ -125,7 +125,7 @@
     </section>
 
     <section id="human-audit" class="story-section">
-      <h2>5. The blinded human audit</h2>
+      <h2 class="numbered-heading"><span class="section-number">5.</span> <span>The blinded human audit</span></h2>
       <p><strong>For each of the 7,530 recordings from 740 profiles across all 16 languages, 3 independent reviewers assessed the audio</strong> without seeing detector scores, profile status, or release decisions. The reviewers’ majority labels, with adjudication where needed, provide the human reference.</p>
       <figure class="table-figure" aria-labelledby="audit-caption">
         <div class="table-wrap" role="region" aria-label="Human audit results" tabindex="0">
@@ -145,7 +145,7 @@
     </section>
 
     <section id="language-coverage" class="story-section">
-      <h2>6. Collection and retention by language</h2>
+      <h2 class="numbered-heading"><span class="section-number">6.</span> <span>Collection and retention by language</span></h2>
       <p>Accepted counts alone obscure how differently the pipeline shapes each language. Indonesian retains about 31% of submissions and English about 15%, while Japanese retains 1.1% and Marathi 0.2%. The table keeps both the collected and accepted counts so that this difference remains visible.</p>
       <figure class="table-figure" aria-labelledby="coverage-caption">
         <div class="table-wrap" role="region" aria-label="Collected and accepted recordings, retention, accepted-corpus share, and hours in all 16 languages" tabindex="0">
@@ -179,7 +179,7 @@
     </section>
 
     <section id="next" class="story-section">
-      <h2>7. Prompt limitations and benchmark use</h2>
+      <h2 class="numbered-heading"><span class="section-number">7.</span> <span>Prompt limitations and benchmark use</span></h2>
       <p>The inventory begins with roughly 4,000 English core prompts. <strong>We use Google Translate to machine-translate these prompts into the other 15 languages</strong>. Translation quality can vary by language. Although our analysis finds no near-duplicate English scripts, <strong>the top ten two-word opening phrases cover 92.3% of English scripts</strong>. Distinct prompt IDs therefore do not guarantee broad lexical or topical diversity.</p>
       <p>Those limits matter when designing your evaluation:</p>
       <ul class="explanation-list">
