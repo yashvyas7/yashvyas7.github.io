@@ -82,7 +82,6 @@
         <li><strong>ASVspoof</strong> uses deliberately constructed spoofing examples to evaluate detection. CROWS examines synthetic-risk signals that arise during paid human-speech collection, where detector flags require validation.</li>
       </ul>
       <p>Our contribution combines logged collection and rejection evidence, a test of contributor-level screening, and an accepted corpus with prompt identifiers and quality scores. To explain how the pipeline selected this corpus, we report aggregate rejection counts without requiring public release of every rejected recording.</p>
-      <p class="source-note">Source: paper, Sections II–III.</p>
     </section>
 
     <section id="curation" class="story-section">
@@ -107,8 +106,7 @@
       <p>The acceptance rule is:</p>
       <p class="alignment-rule"><strong><span class="keep-together">(WER ≤ 0.3</span> or <span class="keep-together">CER ≤ 0.2)</span> and <span class="keep-together">SS ≥ 0.9</span></strong></p>
       <p><strong>WER (word error rate)</strong> and <strong>CER (character error rate)</strong> measure differences between the transcript and reference text at the word and character levels. <strong>SS (semantic similarity)</strong> measures how closely the transcript and reference prompt match in meaning. It compares their sentence embeddings—numerical representations of meaning—on a standardized scale from <strong>0 to 1</strong>, with higher scores indicating closer semantic matches. At least one error-rate condition must pass, and SS must reach 0.9. That threshold measures similarity; it does not mean a 90% probability of a correct reading.</p>
-      <p>We use <a href="https://developers.openai.com/api/docs/models/whisper-1">Whisper large-v2</a> for transcription. WER and CER compare the target-language transcript with the reference after Unicode NFC and finite-state normalization. <a href="https://translate.google.com/">Google Translate</a> back-translates the transcript into English; <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a> supplies 384-dimensional embeddings for the similarity comparison against the corresponding back-translated reference prompt.</p>
-      <p>This creates a <strong>cascading-error risk: ASR → back-translation → semantic similarity</strong>. We recognize that a transcription mistake or a lossy back-translation can distort the text that the alignment gate scores and cause it to reject a correct reading. For this release, we accept that loss of usable audio to prioritize confidence in the recordings we retain. We log component outputs for human review because model and translation errors vary across languages.</p>
+      <p>We use <a href="https://developers.openai.com/api/docs/models/whisper-1">Whisper large-v2</a> for transcription. WER and CER compare the target-language transcript with the reference after Unicode NFC and finite-state normalization. <a href="https://translate.google.com/">Google Translate</a> back-translates the transcript into English; <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a> supplies 384-dimensional embeddings for the similarity comparison against the corresponding back-translated reference prompt. This creates a <strong>cascading-error risk: ASR → back-translation → semantic similarity</strong>. We recognize that a transcription mistake or a lossy back-translation can distort the text that the alignment gate scores and cause it to reject a correct reading. For this release, we accept that loss of usable audio to prioritize confidence in the recordings we retain. We log component outputs for human review because model and translation errors vary across languages.</p>
 
       <h3>Evidence across a contributor’s submissions</h3>
       <p>Profile-level checks use repeated behavior that a single clip cannot reveal:</p>
@@ -120,7 +118,6 @@
       </ul>
       <p>We use a baseline synthetic-speech detector at a fixed operating point. Our <a href="https://github.com/CROWS-multilingual/CROWS-multilingual/tree/main/src/crows_multilingual/assets/synthetic">synthetic-detector assets on GitHub</a> document the architectures, features, and numerical utterance-level cutoffs for the available models. The 30% profile rule is a separate threshold. A negative detector screen does not prove human origin.</p>
       <p>The resulting retention rate measures the combined enrollment, quality, content, and risk requirements at these operating points. It is <strong>not an estimate of fraud or synthetic-speech prevalence</strong>.</p>
-      <p class="source-note">Source: paper, Sections IV–V and Tables I–II. The funnel reports rounded counts.</p>
     </section>
 
     <section id="human-audit" class="story-section">
@@ -137,7 +134,7 @@
             </tbody>
           </table>
         </div>
-        <figcaption id="audit-caption">We evaluate both rules on the same recordings. Source: paper, Section V-C and Table III.</figcaption>
+        <figcaption id="audit-caption">We evaluate both rules on the same recordings.</figcaption>
       </figure>
       <p>Adding contributor history improves agreement by <strong>5.7 percentage points</strong>. We also report <strong>Cohen’s κ</strong> because unequal label frequencies can produce high raw agreement by chance. κ compares the automated decisions with the human reference after accounting for those frequencies: <strong>0 means chance-level agreement, and 1 means perfect agreement</strong>. Values of <strong>0.3 and 0.5</strong> capture 30% and 50% of the maximum possible improvement over chance, respectively. The increase therefore shows stronger agreement beyond chance; these values do not mean 30% and 50% accuracy.</p>
       <p>We deliberately include flagged profiles and match control profiles by submission volume. This is a diagnostic sample: the result demonstrates improved agreement on these recordings, not corpus-wide accuracy, field precision and recall, or population prevalence.</p>
@@ -172,7 +169,7 @@
             <tfoot><tr><th scope="row">Total</th><td>5,466,330</td><td>821,361</td><td>15.0%</td><td>100.00%</td><td>8,206.3</td></tr></tfoot>
           </table>
         </div>
-        <figcaption id="coverage-caption">Counts and accepted hours: paper, Table IV. Retention divides accepted by collected recordings within each language; corpus share divides each language’s accepted count by all 821,361 accepted recordings. We round retention to one decimal place and corpus share to two.</figcaption>
+        <figcaption id="coverage-caption">Retention divides accepted by collected recordings within each language; corpus share divides each language’s accepted count by all 821,361 accepted recordings. We round retention to one decimal place and corpus share to two.</figcaption>
       </figure>
       <p>English and Indonesian together contribute about 52% of accepted recordings, so these languages strongly influence pooled scores. Smaller subsets support more limited conclusions. Final coverage reflects both participation and survival through the full pipeline, rather than language prevalence in the wider population.</p>
     </section>
@@ -188,7 +185,6 @@
         <li><strong>Pin the dataset revision.</strong> Use the versioned dataset card to establish the files, partitions, and access terms in your experiment. The paper’s corpus totals describe the reported study.</li>
       </ul>
       <p>We collected recordings with contributors’ informed consent and release them under <strong>CC BY-NC 4.0</strong>. The <a href="https://huggingface.co/datasets/psdn-ai/CROWS-multilingual">Hugging Face dataset card</a> provides release documentation.</p>
-      <p class="source-note">Source: paper, Sections IV and VI.</p>
     </section>
 
     <section id="footnotes" class="footnotes" role="doc-endnotes" aria-labelledby="footnotes-heading">
