@@ -3,7 +3,6 @@ const paperTitle = document.title;
 const tabs = [...document.querySelectorAll('.tabs a[href^="#"]')];
 const panels = [...document.querySelectorAll('.panel')];
 const names = panels.map(panel => panel.id.replace('panel-', ''));
-const storySections = [...document.querySelectorAll('.story-section[id]')].map(section => section.id);
 const externalRoutes = new Map(['paper', 'dataset', 'github'].map(name => [name, document.getElementById(`tab-${name}`).href]));
 function showRoute({scroll = false} = {}) {
   const hash = location.hash.slice(1);
@@ -12,6 +11,8 @@ function showRoute({scroll = false} = {}) {
     return;
   }
   const section = hash === 'contributions' ? 'research-gap' : hash;
+  const target = document.getElementById(section);
+  const storyTarget = target?.closest('.story') ? target : null;
   const name = names.includes(hash) ? hash : 'blog';
   const changed = document.querySelector('.tab.active')?.hash !== `#${name}`;
   for (const tab of tabs) {
@@ -22,7 +23,7 @@ function showRoute({scroll = false} = {}) {
   }
   panels.forEach(panel => { panel.hidden = panel.id !== `panel-${name}`; });
   document.title = name === 'blog' ? paperTitle : `BibTeX | ${paperTitle}`;
-  if (storySections.includes(section)) requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({behavior: 'instant', block: 'start'}));
+  if (storyTarget) requestAnimationFrame(() => storyTarget.scrollIntoView({behavior: 'auto', block: 'start'}));
   else if (scroll || changed) window.scrollTo({top: 0, behavior: 'instant'});
 }
 window.addEventListener('hashchange', () => showRoute({scroll: true}));

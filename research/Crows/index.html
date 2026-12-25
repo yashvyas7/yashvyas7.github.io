@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://yashvyas7.github.io/research/crows/">
   <title>CROWS: A Multilingual Speech Corpus and a Curation Framework for Adversarially Incentivized Crowdsourcing</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=43da5d0101">
   <link rel="stylesheet" href="/header.css">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=7300d1ed36" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -51,7 +51,7 @@
       <ol>
         <li><a href="#corpus">What is in CROWS?</a></li>
         <li><a href="#incentives">How rewards shape collection</a></li>
-        <li><a href="#research-gap">Where CROWS fits</a></li>
+        <li><a href="#research-gap">Where CROWS fits?</a></li>
         <li><a href="#curation">The curation pipeline</a></li>
         <li><a href="#human-audit">The blinded human audit</a></li>
         <li><a href="#language-coverage">Collection and retention by language</a></li>
@@ -60,21 +60,21 @@
     </nav>
 
     <section id="corpus" class="story-section">
-      <h2>What is in CROWS?</h2>
+      <h2>1. What is in CROWS?</h2>
       <p>From approximately 5.47 million submissions, our pipeline retains <strong>821,361 recordings, approximately 8,206 hours of speech, 16 languages, and roughly 46,000 distinct contributor profiles</strong>.</p>
-      <p>An <em>utterance</em> is one recording that a contributor submits for a scripted prompt. A <em>contributor profile</em> links submissions to an enrollment voice sample, which we call <em>anchor audio</em>. Profiles track collection identities; we do not independently verify that each profile represents a unique person.</p>
+      <p>An <a class="term-reference" id="ref-utterance" href="#fn-utterance" role="doc-noteref" aria-label="utterance, definition 1"><em>utterance</em><sup aria-hidden="true">1</sup></a> is one recording that a contributor submits for a scripted prompt. A <a class="term-reference" id="ref-contributor-profile" href="#fn-contributor-profile" role="doc-noteref" aria-label="contributor profile, definition 2"><em>contributor profile</em><sup aria-hidden="true">2</sup></a> links submissions to an enrollment voice sample, which we call <a class="term-reference" id="ref-anchor-audio" href="#fn-anchor-audio" role="doc-noteref" aria-label="anchor audio, definition 3"><em>anchor audio</em><sup aria-hidden="true">3</sup></a>. Profiles track collection identities; we do not independently verify that each profile represents a unique person.</p>
       <p>“Open world” describes the varied voices, accents, devices, and recording environments that contributors bring to collection. The task itself remains scripted reading; the corpus does not establish coverage of spontaneous conversation.</p>
     </section>
 
     <section id="incentives" class="story-section">
-      <h2>How rewards shape collection</h2>
+      <h2>2. How rewards shape collection</h2>
       <p>Crowdsourcing can reach contributors and recording conditions that a small, pre-screened pool would miss. The challenge is to reward both participation and faithful completion. In CROWS, our reward model pairs a base submission reward with a larger bonus for passing an automated acceptance filter.</p>
-      <p>That distinction matters: the filter determines the bonus, while an accurate human reading is the desired outcome. A contributor can increase rewarded output without improving task fidelity if weak recordings pass the checks. This is the sense in which collection is <em>adversarially incentivized</em>.</p>
+      <p>That distinction matters: the filter determines the bonus, while an accurate human reading is the desired outcome. A contributor can increase rewarded output without improving task fidelity if weak recordings pass the checks. This is the sense in which collection is <a class="term-reference" id="ref-adversarially-incentivized" href="#fn-adversarially-incentivized" role="doc-noteref" aria-label="adversarially incentivized, definition 4"><em>adversarially incentivized</em><sup aria-hidden="true">4</sup></a>.</p>
       <p>Failures can involve <strong>language or content</strong>—unclear speech, the wrong language, or skipped text—or <strong>voice and authenticity</strong>, such as a different person reading under the enrolled profile or a contributor submitting machine-generated speech. Rejection alone does not establish deliberate behavior: missing enrollment audio, recording conditions, and detector errors also cause exclusions.</p>
     </section>
 
     <section id="research-gap" class="story-section">
-      <h2>Where CROWS fits</h2>
+      <h2>3. Where CROWS fits?</h2>
       <p>We position CROWS around the collection history that accepted audio alone cannot reveal: what the task requested, which checks removed submissions, and whether failures recurred within a contributor profile.</p>
       <ul class="explanation-list">
         <li><strong>Common Voice</strong> provides a volunteer-based model of speech collection. CROWS instead studies behavior when passing a live acceptance filter earns a financial bonus.</li>
@@ -86,7 +86,7 @@
     </section>
 
     <section id="curation" class="story-section">
-      <h2>The curation pipeline</h2>
+      <h2>4. The curation pipeline</h2>
       <p>A recording reaches each gate only after passing the preceding checks. The funnel distinguishes <strong>cumulative retention</strong> (the share of all submissions remaining) from <strong>per-gate removal</strong> (the share of recordings entering that gate that it excludes).</p>
       <figure class="research-figure" aria-labelledby="curation-caption">
         <a class="figure-link" href="assets/curation-funnel.png" target="_blank" rel="noopener" aria-label="Open the curation funnel at full resolution">
@@ -125,7 +125,7 @@
     </section>
 
     <section id="human-audit" class="story-section">
-      <h2>The blinded human audit</h2>
+      <h2>5. The blinded human audit</h2>
       <p><strong>For each of the 7,530 recordings from 740 profiles across all 16 languages, 3 independent reviewers assessed the audio</strong> without seeing detector scores, profile status, or release decisions. The reviewers’ majority labels, with adjudication where needed, provide the human reference.</p>
       <figure class="table-figure" aria-labelledby="audit-caption">
         <div class="table-wrap" role="region" aria-label="Human audit results" tabindex="0">
@@ -145,7 +145,7 @@
     </section>
 
     <section id="language-coverage" class="story-section">
-      <h2>Collection and retention by language</h2>
+      <h2>6. Collection and retention by language</h2>
       <p>Accepted counts alone obscure how differently the pipeline shapes each language. Indonesian retains about 31% of submissions and English about 15%, while Japanese retains 1.1% and Marathi 0.2%. The table keeps both the collected and accepted counts so that this difference remains visible.</p>
       <figure class="table-figure" aria-labelledby="coverage-caption">
         <div class="table-wrap" role="region" aria-label="Collected and accepted recordings, retention, accepted-corpus share, and hours in all 16 languages" tabindex="0">
@@ -179,7 +179,7 @@
     </section>
 
     <section id="next" class="story-section">
-      <h2>Prompt limitations and benchmark use</h2>
+      <h2>7. Prompt limitations and benchmark use</h2>
       <p>The inventory begins with roughly 4,000 English core prompts. <strong>We use Google Translate to machine-translate these prompts into the other 15 languages</strong>. Translation quality can vary by language. Although our analysis finds no near-duplicate English scripts, <strong>the top ten two-word opening phrases cover 92.3% of English scripts</strong>. Distinct prompt IDs therefore do not guarantee broad lexical or topical diversity.</p>
       <p>Those limits matter when designing your evaluation:</p>
       <ul class="explanation-list">
@@ -190,6 +190,24 @@
       </ul>
       <p>We collected recordings with contributors’ informed consent and release them under <strong>CC BY-NC 4.0</strong>. The <a href="https://huggingface.co/datasets/psdn-ai/CROWS-multilingual">Hugging Face dataset card</a> provides release documentation.</p>
       <p class="source-note">Source: paper, Sections IV and VI.</p>
+    </section>
+
+    <section id="footnotes" class="footnotes" role="doc-endnotes" aria-labelledby="footnotes-heading">
+      <h2 id="footnotes-heading">Definitions and footnotes</h2>
+      <ol class="definition-notes">
+        <li id="fn-utterance" tabindex="-1">
+          <p><strong>Utterance.</strong> A spoken contribution that a contributor submits. CROWS associates each utterance with a contributor profile, a scripted prompt, and a target language. <a href="https://arxiv.org/abs/2612.36307">Paper, Sections I and III</a>. <a href="#ref-utterance" class="footnote-backlink" role="doc-backlink" aria-label="Return to utterance in the text">↩</a></p>
+        </li>
+        <li id="fn-contributor-profile" tabindex="-1">
+          <p><strong>Contributor profile.</strong> The reward-linked identity that stores a contributor’s anchor audio and links it to all utterances that the contributor submits. <a href="https://arxiv.org/abs/2612.36307">Paper, Section I</a>. <a href="#ref-contributor-profile" class="footnote-backlink" role="doc-backlink" aria-label="Return to contributor profile in the text">↩</a></p>
+        </li>
+        <li id="fn-anchor-audio" tabindex="-1">
+          <p><strong>Anchor audio.</strong> A voice sample that we record once per contributor as a voice fingerprint. The system compares later utterances with this enrollment sample to check voice consistency. <a href="https://arxiv.org/abs/2612.36307">Paper, Sections I and IV</a>. <a href="#ref-anchor-audio" class="footnote-backlink" role="doc-backlink" aria-label="Return to anchor audio in the text">↩</a></p>
+        </li>
+        <li id="fn-adversarially-incentivized" tabindex="-1">
+          <p><strong>Adversarially incentivized.</strong> A collection setting in which contributors can maximize acceptance bonuses by adapting to a live filter, even when their submissions do not faithfully complete the assigned task. The incentive rewards passing the filter, which only approximates task fidelity. <a href="https://arxiv.org/abs/2612.36307">Paper, Sections I and III</a>. <a href="#ref-adversarially-incentivized" class="footnote-backlink" role="doc-backlink" aria-label="Return to adversarially incentivized in the text">↩</a></p>
+        </li>
+      </ol>
     </section>
 
     <footer class="article-sources">
