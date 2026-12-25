@@ -43,14 +43,14 @@
     <header class="article-header">
       <h1>CROWS: A Multilingual Speech Corpus and a Curation Framework for Adversarially Incentivized Crowdsourcing</h1>
       <p class="byline">Yash Vyas · Poseidon AI, Palo Alto, USA · December 2026</p>
-      <p><strong>When a recording earns a reward by passing automated checks, how can we tell whether it actually meets the task?</strong> CROWS (CRowdsourced Open World Speech) pairs a multilingual speech corpus with a framework for studying that question. Each recording connects to an assigned script, an enrollment voice sample, and the evidence we use to decide whether to retain it.</p>
+      <p>In human-data platforms where contributors get paid as soon as their work passes automated checks, passing a filter does not guarantee that the data meets the task’s goal. <strong>CROWS (CRowdsourced Open World Speech)</strong> tackles this problem for audio by pairing a multilingual speech corpus with a framework to verify task fidelity. Each recording connects to an assigned script, an enrollment voice sample, and the evidence we use to decide whether to retain it.</p>
       <p>We trace the collection through its curation gates, examine patterns across repeated submissions, and test contributor-level screening against a blinded human audit.</p>
     </header>
     <nav class="contents" aria-label="Article sections">
       <strong>Contents</strong>
       <ol>
         <li><a href="#corpus">What is in CROWS?</a></li>
-        <li><a href="#incentives">How rewards shape collection</a></li>
+        <li><a href="#incentives">How rewards shape collection?</a></li>
         <li><a href="#research-gap">Where CROWS fits?</a></li>
         <li><a href="#curation">The curation pipeline</a></li>
         <li><a href="#human-audit">The blinded human audit</a></li>
@@ -67,7 +67,7 @@
     </section>
 
     <section id="incentives" class="story-section">
-      <h2 class="numbered-heading"><span class="section-number">2.</span> <span>How rewards shape collection</span></h2>
+      <h2 class="numbered-heading"><span class="section-number">2.</span> <span>How rewards shape collection?</span></h2>
       <p>The acceptance filter determines the bonus, while the task calls for an accurate human reading. A contributor can increase rewarded output without improving task fidelity if weak recordings pass the checks. This is the sense in which collection is <a class="term-reference" id="ref-adversarially-incentivized" href="#fn-adversarially-incentivized" role="doc-noteref" aria-label="adversarially incentivized, definition 4"><em>adversarially incentivized</em><sup aria-hidden="true">4</sup></a>.</p>
       <p>Failures can involve <strong>language or content</strong>—unclear speech, the wrong language, or skipped text—or <strong>voice and authenticity</strong>, such as a different person reading under the enrolled profile or a contributor submitting machine-generated speech. Under the CROWS framework, a rejection of audio alone does not establish deliberate behavior: missing enrollment audio, recording conditions, and detector errors also cause exclusions.</p>
     </section>
@@ -87,7 +87,7 @@
 
     <section id="curation" class="story-section">
       <h2 class="numbered-heading"><span class="section-number">4.</span> <span>The curation pipeline</span></h2>
-      <p>A recording reaches each gate only after passing the preceding checks. <strong>Cumulative retention</strong> shows the percentage of all submissions that remain. <strong>Per-gate removal</strong> shows the percentage of incoming recordings that each gate removes.</p>
+      <p>After we receive a recording, we apply the curation checks one at a time. Each gate can reject the recording. Only recordings that pass move on to the next gate. The funnel shows two percentages. <strong>Cumulative retention</strong> shows the share of all original submissions that remain after each gate. <strong>Per-gate removal</strong> shows the share of incoming recordings that each gate rejects.</p>
       <figure class="research-figure" aria-labelledby="curation-caption">
         <a class="figure-link" href="../Crows/assets/curation-funnel.png" target="_blank" rel="noopener" aria-label="Open the curation funnel at full resolution">
           <img src="../Crows/assets/curation-funnel.png" alt="Curation funnel: 5.47 million submissions pass through enrollment, voice matching, duration, language, synthetic-risk and prompt-alignment checks, followed by contributor-level rules. About 15% reach the public release." width="2065" height="1502" loading="lazy" decoding="async">
@@ -96,10 +96,10 @@
       </figure>
 
       <h3>Enrollment, voice consistency, and duration</h3>
-      <p>Contributors must provide a usable anchor recording before the pipeline can check later submissions. <strong>SpeechBrain ECAPA-TDNN VoxCeleb</strong> embeddings compare each utterance with that anchor; a match requires similarity <strong>at least 0.3</strong> on a scale from −1 to 1. Duration must be <strong>10–180 seconds</strong>. Voice mismatch can reflect another reader, altered audio, recording conditions, or an imperfect threshold.</p>
+      <p>Contributors must submit a valid and usable anchor recording before we curate any of their assigned audio tasks. <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb">SpeechBrain ECAPA-TDNN VoxCeleb</a> embeddings compare each utterance with that anchor; a match requires similarity <strong>at least 0.3</strong> on a scale from −1 to 1. Duration must be <strong>10–180 seconds</strong>. Voice mismatch can reflect another reader, altered audio, recording conditions, or an imperfect threshold.</p>
 
       <h3>Language verification—and English’s 48.3% flag rate</h3>
-      <p>The language-identification ensemble combines <strong>SpeechBrain Lang-ID-VoxLingua107-ecapa, Whisper base, Google’s language detector, and the 1,024-language MMS LID model</strong>. Its decision uses consensus voting, confidence weights, and grouping of confusable languages.</p>
+      <p>The language-identification ensemble combines <a href="https://arxiv.org/abs/2011.12998">SpeechBrain Lang-ID-VoxLingua107-ecapa</a>, <a href="https://proceedings.mlr.press/v202/radford23a.html">Whisper base</a>, <a href="https://translate.google.com/">Google’s language detector</a>, and the <a href="https://www.jmlr.org/papers/v25/23-1318.html">1,024-language MMS LID model</a>. Its decision uses consensus voting, confidence weights, and grouping of confusable languages.</p>
       <p>Among anchor-matched, duration-valid recordings entering this gate, the language ensemble flags <strong>48.3% of English utterances</strong>, compared with <strong>61.5% for Marathi and 3.8% for Hindi</strong>. English is especially informative: even a high-volume language has a large failure rate. We interpret this as support for the incentive argument that large queues can attract contributors maximizing rewarded output without ensuring faithful readings.</p>
       <p>These are instrument-defined flag rates, not confirmed wrong-language or fraud rates. Garbled readings, accents, and detector mistakes can affect them; uncertainty is particularly relevant for lower-resource languages. The observed pattern supports an interpretation of the collection logs, rather than establishing a causal effect of rewards.</p>
 
@@ -107,8 +107,8 @@
       <p>After an utterance-level synthetic-risk screen, the alignment gate removes approximately <strong>689,000 recordings—42.8% of those entering it</strong>—and leaves about 919,000. This is the largest proportional loss at a single gate; enrollment and voice matching remove more recordings in absolute terms.</p>
       <p>The acceptance rule is:</p>
       <p class="alignment-rule"><strong><span class="keep-together">(WER ≤ 0.3</span> or <span class="keep-together">CER ≤ 0.2)</span> and <span class="keep-together">SS ≥ 0.9</span></strong></p>
-      <p><strong>WER</strong> measures word error rate, and <strong>CER</strong> measures character error rate. <strong>SS (semantic similarity)</strong> measures how closely the transcript and reference prompt match in meaning. It compares their sentence embeddings—numerical representations of meaning—on a standardized scale from <strong>0 to 1</strong>, with higher scores indicating closer semantic matches. At least one error-rate condition must pass, and SS must reach 0.9. That threshold measures similarity; it does not mean a 90% probability of a correct reading.</p>
-      <p>We use <strong>Whisper large-v2</strong> for transcription. WER and CER compare the target-language transcript with the reference after Unicode NFC and finite-state normalization. <strong>Google Translate</strong> back-translates the transcript into English; <strong>all-MiniLM-L6-v2</strong> supplies 384-dimensional embeddings for the similarity comparison against the corresponding back-translated reference prompt.</p>
+      <p><strong>WER (word error rate)</strong> and <strong>CER (character error rate)</strong> measure differences between the transcript and reference text at the word and character levels. <strong>SS (semantic similarity)</strong> measures how closely the transcript and reference prompt match in meaning. It compares their sentence embeddings—numerical representations of meaning—on a standardized scale from <strong>0 to 1</strong>, with higher scores indicating closer semantic matches. At least one error-rate condition must pass, and SS must reach 0.9. That threshold measures similarity; it does not mean a 90% probability of a correct reading.</p>
+      <p>We use <a href="https://proceedings.mlr.press/v202/radford23a.html">Whisper large-v2</a> for transcription. WER and CER compare the target-language transcript with the reference after Unicode NFC and finite-state normalization. <a href="https://translate.google.com/">Google Translate</a> back-translates the transcript into English; <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a> supplies 384-dimensional embeddings for the similarity comparison against the corresponding back-translated reference prompt.</p>
       <p>This creates a <strong>cascading-error risk: ASR → back-translation → semantic similarity</strong>. We recognize that a transcription mistake or a lossy back-translation can distort the text that the alignment gate scores and cause it to reject a correct reading. For this release, we accept that loss of usable audio to prioritize confidence in the recordings we retain. We log component outputs for human review because model and translation errors vary across languages.</p>
 
       <h3>Evidence across a contributor’s submissions</h3>
@@ -180,7 +180,7 @@
 
     <section id="next" class="story-section">
       <h2 class="numbered-heading"><span class="section-number">7.</span> <span>Prompt limitations and benchmark use</span></h2>
-      <p>The inventory begins with roughly 4,000 English core prompts. <strong>We use Google Translate to machine-translate these prompts into the other 15 languages</strong>. Translation quality can vary by language. Although our analysis finds no near-duplicate English scripts, <strong>the top ten two-word opening phrases cover 92.3% of English scripts</strong>. Distinct prompt IDs therefore do not guarantee broad lexical or topical diversity.</p>
+      <p>The inventory begins with roughly 4,000 English core prompts. We use <a href="https://translate.google.com/">Google Translate</a> to machine-translate these prompts into the other 15 languages. Translation quality can vary by language. Although our analysis finds no near-duplicate English scripts, <strong>the top ten two-word opening phrases cover 92.3% of English scripts</strong>. Distinct prompt IDs therefore do not guarantee broad lexical or topical diversity.</p>
       <p>Those limits matter when designing your evaluation:</p>
       <ul class="explanation-list">
         <li><strong>For unseen scripts, hold out entire prompt families.</strong> Keep an English core prompt and all its translations in the same split. This prevents your model from training on a translation of an evaluation script. Common openings still limit what prompt-disjoint results establish about broader language use.</li>
