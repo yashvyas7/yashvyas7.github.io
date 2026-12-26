@@ -22,7 +22,7 @@ a:focus-visible { outline: 2px solid #174d82; outline-offset: 5px; }
 .skip-link:focus { top: 12px; }
 .research-abstract summary { width: fit-content; color: #174d82; cursor: pointer; }
 .research-abstract summary:focus-visible { outline: 2px solid #174d82; outline-offset: 5px; }
-.research-abstract p { margin-top: 12px; }
+.research-abstract p { margin-top: 12px; text-align: justify; text-align-last: left; }
 
 @media (max-width: 520px) {
   .page { width: calc(100% - 40px); margin-block: 0 36px; }
