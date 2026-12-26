@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://yashvyas7.github.io/research/crows/">
   <title>CROWS: A Multilingual Speech Corpus and a Curation Framework for Adversarially Incentivized Crowdsourcing</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=51005addf2">
+  <link rel="stylesheet" href="styles.css?v=fb3a392e3f">
   <link rel="stylesheet" href="/header.css">
   <script src="app.js?v=7300d1ed36" defer></script>
 </head>
@@ -95,7 +95,8 @@
       </figure>
 
       <h3>Enrollment, voice consistency, and duration</h3>
-      <p>Contributors must submit a valid and usable anchor recording before we curate any of their assigned audio tasks. <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb">SpeechBrain ECAPA-TDNN VoxCeleb</a> embeddings compare each utterance with that anchor; a match requires similarity <strong>at least 0.3</strong> on a scale from −1 to 1. Duration must be <strong>10–180 seconds</strong>. Voice mismatch can reflect another reader, altered audio, recording conditions, or an imperfect threshold.</p>
+      <p>Before we curate any assigned tasks, contributors must submit a valid anchor recording. We then compare each utterance to this anchor using <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb">SpeechBrain ECAPA-TDNN VoxCeleb</a> embeddings on a similarity scale from −1 to 1, requiring a minimum score of 0.3. This 0.3 threshold reliably filters out silent or empty recordings while serving as a loose check for speaker consistency. Because the threshold is loose, mismatches can still stem from a different reader, altered audio, shifting recording conditions, or threshold sensitivity.</p>
+      <p>Recordings must also last between 10 and 180 seconds. This range accommodates the natural speaking pace of both the fastest and slowest readers across all 16 target languages when reading translated versions of a standard two-paragraph English prompt.</p>
 
       <h3>Language verification</h3>
       <p>The language-detection system combines four models: <a href="https://huggingface.co/speechbrain/lang-id-voxlingua107-ecapa">SpeechBrain</a>, <a href="https://huggingface.co/openai/whisper-base">Whisper base</a>, <a href="https://translate.google.com/">Google’s language detector</a>, and the <a href="https://huggingface.co/facebook/mms-lid-1024">MMS LID model</a>. To pick the final language, it weighs each model's confidence, checks for majority agreement, and groups similar-sounding languages together.</p>
@@ -144,32 +145,32 @@
       <h2 class="numbered-heading"><span class="section-number">6.</span> <span>Collection and retention by language</span></h2>
       <p>Accepted counts alone obscure how differently the pipeline shapes each language. Indonesian retains about 31% of submissions and English about 15%, while Japanese retains 1.1% and Marathi 0.2%. The table keeps both the collected and accepted counts so that this difference remains visible.</p>
       <figure class="table-figure" aria-labelledby="coverage-caption">
-        <div class="table-wrap" role="region" aria-label="Collected and accepted utterances, retention, accepted-corpus share, and hours in all 16 languages" tabindex="0">
+        <div class="table-wrap" role="region" aria-label="Collected and accepted utterances, collected-corpus and accepted-corpus shares, retention, and hours in all 16 languages" tabindex="0">
           <table class="coverage-table">
             <caption>Per-language collection and retention</caption>
-            <thead><tr><th scope="col">Language</th><th scope="col">Collected</th><th scope="col">Accepted</th><th scope="col">Retained</th><th scope="col">Share of<br>accepted corpus</th><th scope="col">Hours</th></tr></thead>
+            <thead><tr><th scope="col">Language</th><th scope="col">Collected</th><th scope="col">Share of<br>collected corpus</th><th scope="col">Accepted</th><th scope="col">Retained</th><th scope="col">Share of<br>accepted corpus</th><th scope="col">Hours</th></tr></thead>
             <tbody>
-              <tr><th scope="row">English</th><td>1,728,718</td><td>252,289</td><td>14.6%</td><td>30.72%</td><td>2,549</td></tr>
-              <tr><th scope="row">Indonesian</th><td>580,375</td><td>177,867</td><td>30.6%</td><td>21.66%</td><td>1,808</td></tr>
-              <tr><th scope="row">Vietnamese</th><td>482,993</td><td>84,752</td><td>17.5%</td><td>10.32%</td><td>767</td></tr>
-              <tr><th scope="row">Russian</th><td>238,444</td><td>69,849</td><td>29.3%</td><td>8.50%</td><td>574</td></tr>
-              <tr><th scope="row">Spanish</th><td>289,523</td><td>41,704</td><td>14.4%</td><td>5.08%</td><td>479</td></tr>
-              <tr><th scope="row">Urdu</th><td>237,938</td><td>38,250</td><td>16.1%</td><td>4.66%</td><td>455</td></tr>
-              <tr><th scope="row">Hindi</th><td>287,088</td><td>27,132</td><td>9.5%</td><td>3.30%</td><td>343</td></tr>
-              <tr><th scope="row">Mandarin Chinese</th><td>243,752</td><td>25,159</td><td>10.3%</td><td>3.06%</td><td>221</td></tr>
-              <tr><th scope="row">Portuguese</th><td>197,294</td><td>21,540</td><td>10.9%</td><td>2.62%</td><td>230</td></tr>
-              <tr><th scope="row">Korean</th><td>246,168</td><td>21,009</td><td>8.5%</td><td>2.56%</td><td>164</td></tr>
-              <tr><th scope="row">German</th><td>218,249</td><td>18,444</td><td>8.5%</td><td>2.25%</td><td>187</td></tr>
-              <tr><th scope="row">French</th><td>219,600</td><td>16,992</td><td>7.7%</td><td>2.07%</td><td>164</td></tr>
-              <tr><th scope="row">Arabic</th><td>146,370</td><td>14,236</td><td>9.7%</td><td>1.73%</td><td>154</td></tr>
-              <tr><th scope="row">Turkish</th><td>113,671</td><td>10,599</td><td>9.3%</td><td>1.29%</td><td>93.5</td></tr>
-              <tr><th scope="row">Japanese</th><td>116,962</td><td>1,274</td><td>1.1%</td><td>0.16%</td><td>14.4</td></tr>
-              <tr><th scope="row">Marathi</th><td>119,185</td><td>265</td><td>0.2%</td><td>0.03%</td><td>3.4</td></tr>
+              <tr><th scope="row">English</th><td>1,728,718</td><td>31.62%</td><td>252,289</td><td>14.6%</td><td>30.72%</td><td>2,549</td></tr>
+              <tr><th scope="row">Indonesian</th><td>580,375</td><td>10.62%</td><td>177,867</td><td>30.6%</td><td>21.66%</td><td>1,808</td></tr>
+              <tr><th scope="row">Vietnamese</th><td>482,993</td><td>8.84%</td><td>84,752</td><td>17.5%</td><td>10.32%</td><td>767</td></tr>
+              <tr><th scope="row">Russian</th><td>238,444</td><td>4.36%</td><td>69,849</td><td>29.3%</td><td>8.50%</td><td>574</td></tr>
+              <tr><th scope="row">Spanish</th><td>289,523</td><td>5.30%</td><td>41,704</td><td>14.4%</td><td>5.08%</td><td>479</td></tr>
+              <tr><th scope="row">Urdu</th><td>237,938</td><td>4.35%</td><td>38,250</td><td>16.1%</td><td>4.66%</td><td>455</td></tr>
+              <tr><th scope="row">Hindi</th><td>287,088</td><td>5.25%</td><td>27,132</td><td>9.5%</td><td>3.30%</td><td>343</td></tr>
+              <tr><th scope="row">Mandarin Chinese</th><td>243,752</td><td>4.46%</td><td>25,159</td><td>10.3%</td><td>3.06%</td><td>221</td></tr>
+              <tr><th scope="row">Portuguese</th><td>197,294</td><td>3.61%</td><td>21,540</td><td>10.9%</td><td>2.62%</td><td>230</td></tr>
+              <tr><th scope="row">Korean</th><td>246,168</td><td>4.50%</td><td>21,009</td><td>8.5%</td><td>2.56%</td><td>164</td></tr>
+              <tr><th scope="row">German</th><td>218,249</td><td>3.99%</td><td>18,444</td><td>8.5%</td><td>2.25%</td><td>187</td></tr>
+              <tr><th scope="row">French</th><td>219,600</td><td>4.02%</td><td>16,992</td><td>7.7%</td><td>2.07%</td><td>164</td></tr>
+              <tr><th scope="row">Arabic</th><td>146,370</td><td>2.68%</td><td>14,236</td><td>9.7%</td><td>1.73%</td><td>154</td></tr>
+              <tr><th scope="row">Turkish</th><td>113,671</td><td>2.08%</td><td>10,599</td><td>9.3%</td><td>1.29%</td><td>93.5</td></tr>
+              <tr><th scope="row">Japanese</th><td>116,962</td><td>2.14%</td><td>1,274</td><td>1.1%</td><td>0.16%</td><td>14.4</td></tr>
+              <tr><th scope="row">Marathi</th><td>119,185</td><td>2.18%</td><td>265</td><td>0.2%</td><td>0.03%</td><td>3.4</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row">Total</th><td>5,466,330</td><td>821,361</td><td>15.0%</td><td>100.00%</td><td>8,206.3</td></tr></tfoot>
+            <tfoot><tr><th scope="row">Total</th><td>5,466,330</td><td>100.00%</td><td>821,361</td><td>15.0%</td><td>100.00%</td><td>8,206.3</td></tr></tfoot>
           </table>
         </div>
-        <figcaption id="coverage-caption">Retention divides accepted by collected utterances within each language; corpus share divides each language’s accepted count by all 821,361 accepted utterances. We round retention to one decimal place and corpus share to two.</figcaption>
+        <figcaption id="coverage-caption">Retention divides accepted by collected utterances within each language. Collected-corpus share divides each language’s collected count by all 5,466,330 collected utterances; accepted-corpus share divides each language’s accepted count by all 821,361 accepted utterances. We round retention to one decimal place and both corpus shares to two.</figcaption>
       </figure>
       <p>English and Indonesian together contribute about 52% of accepted corpus, so these languages strongly influence pooled scores. Smaller subsets support more limited conclusions. Final coverage reflects both participation and survival through the full pipeline, rather than language prevalence in the wider population.</p>
     </section>
